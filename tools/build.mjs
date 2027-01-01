@@ -11,7 +11,7 @@ const slug=s=>nd(s).replace(/[^a-z0-9]+/g,'-'),grp=(f)=>{const g={};for(const b 
 const PV=Object.entries(grp(b=>b.pv)).filter(([,l])=>l.length>1).sort((a,b)=>b[1].length-a[1].length),TH=Object.entries(grp(b=>b.cd)).filter(([,l])=>l.length>2).sort((a,b)=>b[1].length-a[1].length),LO=Object.entries(grp(b=>b.t)).filter(([k])=>k);
 const pu=k=>PV.some(p=>p[0]==k)?`/tinh/${slug(k)}/`:'',cu=k=>TH.some(p=>p[0]==k)?`/chu-de/${k}/`:'',lu=t=>`/loai/${{p:'tu-nhan',s:'nha-nuoc',d:'di-tich'}[t]}/`,ln=(u,t)=>u?`<a href="${u}">${esc(t)}</a>`:esc(t);
 // dữ liệu cho trình duyệt: bản gọn, chữ trong bài để riêng ở tim.json
-const lite=BT.map(b=>({id:b.id,n:b.n,t:b.t,pv:b.pv,a:b.a,mi:b.mi,cu:b.cu,cd:b.cd,lat:b.lat,lng:b.lng,ap:b.ap,im:b.im,ld:b.ld,...(b.g?{g:1}:{}),...(b.dong?{dong:/^Tạm/.test(b.dong)?2:1}:{})}));
+const lite=BT.map(b=>({id:b.id,n:b.n,t:b.t,pv:b.pv,a:b.a,mi:b.mi,cu:b.cu,cd:b.cd,lat:b.lat,lng:b.lng,ap:b.ap,im:b.im,ld:b.ld,...(b.g?{g:1}:{}),...(b.dong?{dong:/^Tạm/.test(b.dong)?2:/thử nghiệm/.test(b.dong)?3:1}:{})}));
 const js=`${ch}const MAP=${R('ban-do.json').trim()};\nconst BT=${JSON.stringify(lite)};\n${R('app.js')}\n${R('cai.js')}`,css=R('phong.css')+R('s.css');
 W('assets/app.js',js);W('assets/s.css',css);W('assets/tim.json',JSON.stringify(Object.fromEntries(VB.map(b=>[b.id,nd([b.ti,b.ld,...b.tx].join(' ')).replace(/[^a-z0-9]+/g,' ')]))));
 const hash=s=>{let h=5381;for(let i=0;i<s.length;i++)h=(h*33^s.charCodeAt(i))>>>0;return h.toString(36)},vj=hash(js),vc=hash(css),VER=hash(js+css+R('bai.txt')+R('cai-dat.html')+R('trang-chu.html')+R('sw.js')+R('logo/logo.svg'));

@@ -25,3 +25,4 @@ Một dòng trong bao-tang.json, một khối trong bai.txt, ảnh 800px ở `pu
 
 ## Logo
 src/logo/logo.svg (góc bo) và logo-vuong.svg (kín nền, cho iPhone và biểu tượng maskable). Mái nhà Việt, hai cột và ghim bản đồ vàng. Đổi logo: sửa hai tệp này, chạy `node tools/logo.cjs` rồi build. Hai phương án dự phòng: /mnt/project-files/bao-tang-viet-nam/logo/.
+- Khóa `dong`: bắt đầu bằng "Tạm" là "Tạm đóng cửa", có chữ "thử nghiệm" là "Đón khách thử nghiệm" (hai loại này vẫn check-in được); còn lại là "Chưa mở cửa", không check-in.
