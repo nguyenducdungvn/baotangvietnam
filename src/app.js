@@ -1,6 +1,6 @@
 // Ghép sau src/chung.js và dữ liệu (tools/build.mjs). Trang chạy hoàn toàn trên máy người xem: vị trí và check-in không gửi đi đâu.
 {
-const $=s=>document.querySelector(s),by=Object.fromEntries(BT.map(b=>[b.id,b])),PG=document.body.dataset.p;
+const $=s=>document.querySelector(s),by=Object.fromEntries(TC.map(b=>[b.id,b])),PG=document.body.dataset.p;
 for(const b of BT){b.k1=' '+nd(b.n+' '+b.cu).replace(/[^a-z0-9]+/g,' ');b.k2=b.k1+' '+nd([b.pv,b.a,MI[b.mi],TY[b.t],b.cd.map(c=>CD[c])].join(' ')).replace(/[^a-z0-9]+/g,' ');b.k3=''}
 // ---- dữ liệu của người xem
 const KEY='btvn.1';let S={v:{},w:[]};const okd=d=>/^\d{4}-\d\d-\d\d$/.test(d);
@@ -91,7 +91,7 @@ $('#q').value=new URLSearchParams(location.search).get('q')||'';if($('#q').value
 const foc=()=>{const b=by[location.hash.slice(1)];if(b){hot=b.id;if(!W){W=M.clientWidth;H=M.clientHeight;s0=Math.min(W/MAP.w,H/MAP.h)}cx=b.x;cy=b.yy;s=40;req()}};addEventListener('hashchange',foc);foc();
 }
 if(PG=='bt'){
-const cki=b=>{const v=S.v[b.id],w=S.w.includes(b.id);$('#ci-box').innerHTML=(v||b.dong==1?'':'<button class="pri" id="ci">Tôi đã đến đây</button>')+(v?'':`<button class="sec" id="wi" aria-pressed="${w}">${w?'Đã lưu, muốn đến':'Muốn đến'}</button>`)+(v?`<div class="ck" style="flex:1 1 100%"><div class="st">Đã<br>đến</div><div class="r"><label>Ngày đến<input id="ck-d" type="date" max="${today()}" value="${v.d}"></label><label>Ghi chú của bạn<input id="ck-n" maxlength="300" placeholder="Điều bạn nhớ nhất" value="${esc(v.n)}"></label></div><div><button class="lnk" id="cx">Bỏ đánh dấu</button></div></div>`:'');
+const cki=b=>{const v=S.v[b.id],w=S.w.includes(b.id);$('#ci-box').innerHTML=(v||b.dong==1?'':`<button class="pri" id="ci">${b.dc?'Tôi đã từng đến đây':'Tôi đã đến đây'}</button>`)+(v?'':b.dc?'<span id="wi"></span>':`<button class="sec" id="wi" aria-pressed="${w}">${w?'Đã lưu, muốn đến':'Muốn đến'}</button>`)+(v?`<div class="ck" style="flex:1 1 100%"><div class="st">Đã<br>đến</div><div class="r"><label>Ngày đến<input id="ck-d" type="date" max="${today()}" value="${v.d}"></label><label>Ghi chú của bạn<input id="ck-n" maxlength="300" placeholder="Điều bạn nhớ nhất" value="${esc(v.n)}"></label></div><div><button class="lnk" id="cx">Bỏ đánh dấu</button></div></div>`:'');
  if(v){$('#ck-d').onchange=e=>{if(okd(e.target.value)){v.d=e.target.value;save()}};$('#ck-n').oninput=e=>{v.n=e.target.value;save()};$('#cx').onclick=()=>{delete S.v[b.id];save();cki(b)}}
  else{if(b.dong!=1)$('#ci').onclick=()=>{const a=got();S.v[b.id]={d:today(),n:''};S.w=S.w.filter(i=>i!=b.id);save();const n=got().filter(i=>!a.includes(i)).map(i=>BG.find(g=>g[0]==i));cki(b);n.length?toast('Huy hiệu mới: '+n.map(g=>g[2]).join(', '),n[0][1]):toast('Đã đóng dấu vào hành trình của bạn.')};$('#wi').onclick=()=>{S.w=w?S.w.filter(i=>i!=b.id):[...S.w,b.id];save();cki(b)}}};
 cki(by[document.body.dataset.id]);

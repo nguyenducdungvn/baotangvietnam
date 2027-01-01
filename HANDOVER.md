@@ -26,3 +26,5 @@ Một dòng trong bao-tang.json, một khối trong bai.txt, ảnh 800px ở `pu
 ## Logo
 src/logo/logo.svg (góc bo) và logo-vuong.svg (kín nền, cho iPhone và biểu tượng maskable). Mái nhà Việt, hai cột và ghim bản đồ vàng. Đổi logo: sửa hai tệp này, chạy `node tools/logo.cjs` rồi build. Hai phương án dự phòng: /mnt/project-files/bao-tang-viet-nam/logo/.
 - Khóa `dong`: bắt đầu bằng "Tạm" là "Tạm đóng cửa", có chữ "thử nghiệm" là "Đón khách thử nghiệm" (hai loại này vẫn check-in được); còn lại là "Chưa mở cửa", không check-in.
+- Trang /thong-ke/ (`tools/thong-ke.mjs`): số đếm tính từ danh bạ lúc dựng, không sửa tay. Kỷ lục ở `src/ky-luc.json` (`l`: "xac-nhan" có tổ chức xác nhận, "bao-viet" theo báo; `s` là đầu tên nguồn có sẵn ở `src` của nơi đó, hoặc `u` là link riêng). Số hiện vật ở `src/so-lieu.json`, lấy từ bài. Biểu đồ năm không đếm di tích.
+- Bảo tàng đã đóng hẳn: thêm khóa `dc` {tu, den, ng:[tên, link]}. Nơi đó rời bản đồ, "gần tôi" và mọi số đếm, sang /da-dong-cua/, bài và check-in cũ vẫn còn. Trang và tab này chỉ hiện khi có ít nhất một nơi.

@@ -23,6 +23,7 @@ for i in B:
     ph.append(dict(f=f,c=a['chu_thich'],by=a['tac_gia'],lic=a['giay_phep'],lu=a['giay_phep_link'] or a['link'],u=a['link'],w=m.width,h=m.height))
   b=dict(id=i,n=x['ten'],t={'tu-nhan':'p','nha-nuoc':'s','di-tich':'d'}[x['loai']],y=x['nam'],a=x['dia_chi'],pv=x['tinh'],mi=x['mien'],cu=', '.join(filter(None,[x['tinh_cu'],x.get('ten_en'),*x['ten_khac']])),cd=x['chu_de'],lat=x['lat'],lng=x['lng'],ap=int(bool(x.get('toa_do_gan_dung'))),web=x['web'] or '',src=x['nguon'],ph=ph,ngay=N)
   if x.get('dong'):b['dong']=x['dong']
+  if x.get('tinh_trang')=='da-dong':b['dc']=dict(tu=x['nam'],den=x.get('nam_dong'),ng=x.get('dong_nguon'))
   if i in pos:D[pos[i]]=b
   else:D.append(b)
 open('src/bao-tang.json','w').write('[\n'+',\n'.join(json.dumps(x,ensure_ascii=False,separators=(',',':')) for x in D)+'\n]\n');print(len(D),'nơi,',sum(not b.get('g') for b in D),'có bài')
