@@ -7,7 +7,7 @@ Trang cá nhân giới thiệu các bảo tàng ở Việt Nam: bản đồ, tì
 - `src/chung.js` dùng chung cho bản dựng và trình duyệt; `src/app.js` là bản đồ, tìm kiếm, check-in.
 - `g`: 1 là nơi mới có ghim (từ OpenStreetMap, chưa xác minh): có trên bản đồ và danh bạ, trang riêng để noindex, không vào sitemap. Có bài thì bỏ `g`, thêm khối trong bai.txt, giữ nguyên id. Nhập cả loạt: `tools/nhap.py`; 15 bảo tàng quân đội đang giữ lại vì có thể nằm trong khu quân sự.
 ## Thêm một bảo tàng
-Một dòng trong bao-tang.json, một khối trong bai.txt, ảnh 800px ở `public/assets/img/`, ảnh chia sẻ 1200×630 ở `public/assets/og/{id}.jpg`, rồi `npm run check`. Cả đợt bài: `python3 tools/nhap-bai.py <dot-N> <ngày> [sửa.py]`.
+Một dòng trong bao-tang.json, một khối trong bai.txt, ảnh 800px ở `public/assets/img/`, ảnh chia sẻ 1200×630 ở `public/assets/og/{id}.jpg`, rồi `npm run check`. Cả đợt bài: `python3 tools/nhap-bai.py <dot-N> <ngày> [sửa.py]`. Thêm ảnh cho bài đã đăng: `python3 tools/them-anh.py <dot-N>` (đọc anh-bo-sung.json).
 ## Triển khai
 `CLOUDFLARE_API_TOKEN=x CLOUDFLARE_ACCOUNT_ID=... npm run deploy:embed` (máy đám mây, proxy tự thay khóa). Worker `baotangvietnam`, tài khoản nddzungx@gmail.com. Xong thì gửi IndexNow.
 ## Cài lên điện thoại (PWA)
