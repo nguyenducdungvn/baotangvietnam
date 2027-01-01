@@ -1,13 +1,13 @@
 # baotangvietnam.com
 Trang cá nhân giới thiệu các bảo tàng ở Việt Nam: bản đồ, tìm kiếm, "Gần tôi", check-in, huy hiệu. Tiếng Việt trước. Không thuộc bảo tàng nào, không dùng logo đề xuất cho Bảo tàng Kính màu.
 ## Cấu trúc
-- `src/bao-tang.json`: mỗi dòng một bảo tàng. `id` không được đổi (link và check-in gắn với id), `t` p tư nhân / s nhà nước / d di tích, nhà lưu niệm (nơi giữ nguyên địa điểm, ngôi nhà, dấu tích gắn với người hoặc sự kiện; nơi chủ yếu là nhà trưng bày thì vẫn p hoặc s), `mi` bac/trung/nam, `cd` chủ đề (danh sách ở `src/chung.js`), `cu` tên cũ, tên khác để tìm, `ap` 1 là ghim gần đúng, `ph` ảnh kèm tác giả và giấy phép, `src` nguồn, `ngay` ngày đăng hoặc sửa.
+- `src/bao-tang.json`: mỗi dòng một bảo tàng. `id` không được đổi (link và check-in gắn với id), `t` p tư nhân / s nhà nước / d di tích, nhà lưu niệm (nơi giữ nguyên địa điểm, ngôi nhà, dấu tích gắn với người hoặc sự kiện; nơi chủ yếu là nhà trưng bày thì vẫn p hoặc s), `mi` bac/trung/nam, `cd` chủ đề (danh sách ở `src/chung.js`), `cu` tên cũ, tên khác để tìm, `ap` 1 là ghim gần đúng, `ph` ảnh kèm tác giả và giấy phép, `src` nguồn, `dong` ghi chú khi nơi đó chưa mở cửa hoặc tạm đóng (hiện nhãn "Chưa mở cửa", ẩn nút check-in), `ngay` ngày đăng hoặc sửa.
 - `src/bai.txt`: bài viết, khối `@id`; `#` tiêu đề, `>` lời dẫn, `##` mục, `-` gạch đầu dòng, `!` "Nhớ tìm".
 - `tools/build.mjs` dựng `public/`: trang từng bảo tàng, trang theo tỉnh (từ 2 nơi), theo chủ đề (từ 3 nơi), theo loại, sitemap, dữ liệu có cấu trúc.
 - `src/chung.js` dùng chung cho bản dựng và trình duyệt; `src/app.js` là bản đồ, tìm kiếm, check-in.
 - `g`: 1 là nơi mới có ghim (từ OpenStreetMap, chưa xác minh): có trên bản đồ và danh bạ, trang riêng để noindex, không vào sitemap. Có bài thì bỏ `g`, thêm khối trong bai.txt, giữ nguyên id. Nhập cả loạt: `tools/nhap.py`; 15 bảo tàng quân đội đang giữ lại vì có thể nằm trong khu quân sự.
 ## Thêm một bảo tàng
-Một dòng trong bao-tang.json, một khối trong bai.txt, ảnh 800px ở `public/assets/img/`, ảnh chia sẻ 1200×630 ở `public/assets/og/{id}.jpg`, rồi `npm run check`.
+Một dòng trong bao-tang.json, một khối trong bai.txt, ảnh 800px ở `public/assets/img/`, ảnh chia sẻ 1200×630 ở `public/assets/og/{id}.jpg`, rồi `npm run check`. Cả đợt bài: `python3 tools/nhap-bai.py <dot-N> <ngày> [sửa.py]`.
 ## Triển khai
 `CLOUDFLARE_API_TOKEN=x CLOUDFLARE_ACCOUNT_ID=... npm run deploy:embed` (máy đám mây, proxy tự thay khóa). Worker `baotangvietnam`, tài khoản nddzungx@gmail.com. Xong thì gửi IndexNow.
 ## Theo dõi truy cập
