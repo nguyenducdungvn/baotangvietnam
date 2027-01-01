@@ -38,7 +38,7 @@ W('index.html',page({u:'/',p:'home',t:'Bảo tàng Việt Nam: bản đồ và d
 ld:G({'@type':'WebSite',name:'Bảo tàng Việt Nam',url:D+'/',inLanguage:'vi',potentialAction:{'@type':'SearchAction',target:D+'/?q={q}','query-input':'required name=q'}},IL('Bảo tàng ở Việt Nam',BT)),
 body:R('trang-chu.html').replace('{{list}}',BT.map(b=>row(b)).join('')).replace('{{n}}',BT.length+' bảo tàng')}));
 // trang từng bảo tàng
-const dam=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
+const dam=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\[([^\]]+)\]\((\/[a-z0-9\/-]*)\)/g,'<a href="$2">$1</a>');
 const art=b=>{let o='',ul=0;for(const l of b.tx){if(l.startsWith('- ')){if(!ul)o+='<ul>';ul=1;o+=`<li>${dam(l.slice(2))}</li>`;continue}if(ul){o+='</ul>';ul=0}if(!l.trim())continue;o+=l.startsWith('## ')?`<h2>${esc(l.slice(3))}</h2>`:l.startsWith('! ')?`<div class="tip"><b>Nhớ tìm</b><p>${esc(l.slice(2))}</p></div>`:`<p>${dam(l)}</p>`}return o+(ul?'</ul>':'')};
 for(const b of[...VB,...DC]){const near=BT.filter(x=>x!=b).map(x=>[km(b.lat,b.lng,x.lat,x.lng),x]).sort((a,c)=>a[0]-c[0]).slice(0,5),f=b.ph[0],own=b.id=='kinh-mau';
 const t=b.ti.length<62?b.ti:b.n,d=(b.ld+' '+b.n+', '+b.a+'.').slice(0,300);

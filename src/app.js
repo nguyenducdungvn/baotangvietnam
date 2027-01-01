@@ -4,7 +4,7 @@ const $=s=>document.querySelector(s),by=Object.fromEntries(TC.map(b=>[b.id,b])),
 for(const b of BT){b.k1=' '+nd(b.n+' '+b.cu).replace(/[^a-z0-9]+/g,' ');b.k2=b.k1+' '+nd([b.pv,b.a,MI[b.mi],TY[b.t],b.cd.map(c=>CD[c])].join(' ')).replace(/[^a-z0-9]+/g,' ');b.k3=''}
 // ---- dữ liệu của người xem
 const KEY='btvn.1';let S={v:{},w:[]};const okd=d=>/^\d{4}-\d\d-\d\d$/.test(d);
-const clean=o=>{const r={v:{},w:[]};for(const[k,x]of Object.entries(o?.v||{}))if(by[k])r.v[k]={d:okd(x?.d)?x.d:today(),n:String(x?.n||'').slice(0,300)};r.w=(Array.isArray(o?.w)?o.w:[]).filter(i=>by[i]);return r};
+const DOI={'ho-chi-minh-can-tho':'bao-tang-quan-khu-9'};const clean=o=>{const r={v:{},w:[]};for(const[k0,x]of Object.entries(o?.v||{})){const k=DOI[k0]||k0;if(by[k])r.v[k]={d:okd(x?.d)?x.d:today(),n:String(x?.n||'').slice(0,300)}}r.w=(Array.isArray(o?.w)?o.w:[]).map(i=>DOI[i]||i).filter(i=>by[i]);return r};
 const today=()=>{const d=new Date;return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const vd=d=>d.split('-').map(Number).reverse().join('/');
 try{S=clean(JSON.parse(localStorage.getItem(KEY)||'{}'))}catch{}
