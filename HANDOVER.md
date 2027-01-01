@@ -28,3 +28,10 @@ src/logo/logo.svg (góc bo) và logo-vuong.svg (kín nền, cho iPhone và biể
 - Khóa `dong`: bắt đầu bằng "Tạm" là "Tạm đóng cửa", có chữ "thử nghiệm" là "Đón khách thử nghiệm" (hai loại này vẫn check-in được); còn lại là "Chưa mở cửa", không check-in.
 - Trang /thong-ke/ (`tools/thong-ke.mjs`): số đếm tính từ danh bạ lúc dựng, không sửa tay. Kỷ lục ở `src/ky-luc.json` (`l`: "xac-nhan" có tổ chức xác nhận, "bao-viet" theo báo; `s` là đầu tên nguồn có sẵn ở `src` của nơi đó, hoặc `u` là link riêng). Số hiện vật ở `src/so-lieu.json`, lấy từ bài. Biểu đồ năm không đếm di tích.
 - Bảo tàng đã đóng hẳn: thêm khóa `dc` {tu, den, ng:[tên, link]}. Nơi đó rời bản đồ, "gần tôi" và mọi số đếm, sang /da-dong-cua/, bài và check-in cũ vẫn còn. Trang và tab này chỉ hiện khi có ít nhất một nơi.
+
+## Bộ đếm: lượt xem, tim, chia sẻ, lượt truy cập
+- Máy chủ: `src/dem.js`, Durable Object `Dem` (binding `DEM`, migration `v1`) của riêng Worker này, tách khỏi trang Kính màu. `tools/embed.mjs` chép vào `.embed/` và sinh cấu hình. Không xóa hay đổi tên lớp `Dem`, sẽ mất số đếm.
+- `GET /api/dem?p={id}`: tổng lượt truy cập, hôm nay, và [xem, tim, chia sẻ] của một bài. `POST /api/dem` {id, p, a: vao|xem|tim|botim|chiase}. `GET /api/dem/ngay`: số theo ngày và theo bài, cho `/thong-ke/truy-cap/`.
+- Khóa trong kho: `t` tổng, `p` theo bài, `n:{ngày}` theo ngày, `w:{ngày}:` mã đã tính trong ngày (xóa khi sang ngày), `l:` tim. Ngày theo giờ Việt Nam. Không lưu IP; bỏ qua máy tìm kiếm.
+- Trên máy người xem: `btvn.ma` (mã ngẫu nhiên), `btvn.tim` (bài đã thả tim). Trình phục vụ ngoại tuyến không lưu `/api/`.
+- Thử trên máy: sau `node tools/embed.mjs`, thêm `[vars] THU = "1"` vào `.embed/wrangler.toml` rồi `wrangler dev -c .embed/wrangler.toml`. Trình duyệt tự động bị coi là bot, phải đặt user agent thường. Không triển khai tệp cấu hình có `THU`.
