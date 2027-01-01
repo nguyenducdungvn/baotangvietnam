@@ -1,0 +1,10 @@
+// Chạy khi mất mạng. Trang: lấy mạng trước, mất mạng mới dùng bản đã lưu, nên bài mới luôn hiện. Không đụng tới localStorage (check-in).
+const VER='{{ver}}',VO='btvn-vo-'+VER,LUU='btvn-luu',SAN={{san}};
+self.addEventListener('install',e=>e.waitUntil(caches.open(VO).then(c=>c.addAll(SAN.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting())));
+self.addEventListener('activate',e=>e.waitUntil((async()=>{for(const k of await caches.keys())if(k.startsWith('btvn-vo-')&&k!==VO)await caches.delete(k);await self.clients.claim();for(const c of await self.clients.matchAll({type:'window'}))c.postMessage({ver:VER})})()));
+const cat=async(k,r,max)=>{const c=await caches.open(LUU);await c.put(k,r);const a=(await c.keys()).filter(q=>new URL(q.url).pathname.startsWith('/assets/')===k.startsWith('/assets/'));for(const q of a.slice(0,Math.max(0,a.length-max)))await c.delete(q)};
+self.addEventListener('fetch',e=>{const q=e.request,u=new URL(q.url),p=u.pathname;if(q.method!=='GET'||u.origin!==location.origin||p.startsWith('/cdn-cgi/'))return;
+if(q.mode==='navigate'){e.respondWith((async()=>{const cu=async()=>await caches.match(p,{cacheName:LUU})||await caches.match(p,{cacheName:VO});try{const f=fetch(q);f.then(r=>{if(r.ok&&!r.redirected){const b=r.clone();e.waitUntil(cat(p,b,80))}}).catch(()=>{});const san=await cu();return await(san?Promise.race([f,new Promise((_,no)=>setTimeout(()=>no(Error('chậm')),5000))]):f)}catch{return await cu()||await caches.match('/mat-mang/',{cacheName:VO})||Response.error()}})());return}
+if(p.startsWith('/assets/img/')){e.respondWith(caches.match(p,{cacheName:LUU}).then(h=>h||fetch(q).then(r=>{if(r.ok){const b=r.clone();e.waitUntil(cat(p,b,160))}return r})));return}
+if(p==='/assets/tim.json'){e.respondWith(fetch(q).catch(()=>caches.match(p,{cacheName:VO}).then(h=>h||Response.error())));return}
+if(p.startsWith('/assets/'))e.respondWith(caches.match(q,{cacheName:VO}).then(h=>h||fetch(q).catch(()=>caches.match(q,{cacheName:VO,ignoreSearch:true}).then(h=>h||Response.error()))))});

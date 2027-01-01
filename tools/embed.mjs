@@ -1,6 +1,6 @@
 // Gói public/ vào một Worker (máy đám mây không tải được tệp tĩnh theo cách thường). Giới hạn Worker: 64 MiB chưa nén (tra 1/1/2027).
 import fs from 'fs';import path from 'path';
-const O='.embed',T={html:'text/html; charset=utf-8',css:'text/css; charset=utf-8',js:'text/javascript; charset=utf-8',json:'application/json; charset=utf-8',svg:'image/svg+xml',webp:'image/webp',png:'image/png',ico:'image/x-icon',jpg:'image/jpeg',woff2:'font/woff2',xml:'application/xml; charset=utf-8',txt:'text/plain; charset=utf-8'};
+const O='.embed',T={html:'text/html; charset=utf-8',css:'text/css; charset=utf-8',js:'text/javascript; charset=utf-8',json:'application/json; charset=utf-8',webmanifest:'application/manifest+json; charset=utf-8',svg:'image/svg+xml',webp:'image/webp',png:'image/png',ico:'image/x-icon',jpg:'image/jpeg',woff2:'font/woff2',xml:'application/xml; charset=utf-8',txt:'text/plain; charset=utf-8'};
 fs.rmSync(O,{recursive:true,force:true});fs.mkdirSync(O);
 const F=fs.readdirSync('public',{recursive:true,withFileTypes:true}).filter(e=>e.isFile()&&e.name!=='_headers').map(e=>path.join(e.parentPath,e.name));
 const H=[];for(const l of fs.readFileSync('public/_headers','utf8').split('\n')){if(/^\//.test(l))H.push([l.trim(),{}]);else if(l.trim()){const i=l.indexOf(':');H.at(-1)[1][l.slice(0,i).trim()]=l.slice(i+1).trim()}}

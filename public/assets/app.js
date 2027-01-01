@@ -87,7 +87,7 @@ const draw=()=>{if(!W)return;clamp();B.setAttribute('viewBox',`${cx-W/2/s} ${cy-
  const vG=G.filter(g=>g.x>-20&&g.y>-20&&g.x<W+20&&g.y<H+20);PN.classList.toggle('names',vG.length<26&&s>s0*1.5);
  const LB=[];PN.innerHTML=vG.map(g=>{const b=g.b[0],nm=b.n.replace(/^(Bảo tàng|Di tích) /,''),lw=Math.min(150,nm.length*7.6+14)/2,lh=nm.length>19?40:23,ov=LB.some(o=>Math.abs(o.x-g.x)<o.lw+lw&&g.y+11<o.y+o.lh&&g.y+11+lh>o.y)||vG.some(o=>o!=g&&Math.abs(o.x-g.x)<lw+8&&o.y>g.y&&o.y<g.y+lh+18);if(!ov&&g.b.length<2)LB.push({x:g.x,y:g.y+11,lw,lh});const n=g.b.length,pos=`style="left:${g.x.toFixed(1)}px;top:${g.y.toFixed(1)}px"`;return n>1?`<button class="pin c${g.b.some(b=>b.id==hot)?' on':''}" ${pos} data-c="${g.b.map(b=>b.id)}" aria-label="${n} nơi gần nhau, bấm để phóng to"><i>${n}</i></button>`:`<button class="pin ${b.t}${ov?' nl':''}${S.v[b.id]?' v':''}${b.id==hot?' on':''}" ${pos} data-id="${b.id}"><i>${S.v[b.id]?'✓':''}</i><span>${esc(nm)}</span></button>`}).join('');
  if(me){const[x,y]=scr(me.x,me.y);PN.insertAdjacentHTML('beforeend',`<div class="you" style="left:${x}px;top:${y}px"></div>`)}
- const kpx=s*K/111.32/Math.cos(inv(cx,cy)[0]*Math.PI/180),sk=[1,2,5,10,20,50,100,200].find(k=>k*kpx>56)||200;$('#sc').style.width=sk*kpx+'px';$('#sc').textContent=sk+' km';
+ const kpx=s*K/111.32/Math.cos(inv(cx,cy)[0]*Math.PI/180),sk=[1,2,5,10,20,50,100,200,500].find(k=>k*kpx>56)||500;$('#sc').style.width=sk*kpx+'px';$('#sc').textContent=sk+' km';
  M.classList.toggle('z',s>s0*1.02)};
 let raf;const req=()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(draw)};
 const zoom=(f,px=W/2,py=H/2)=>{const x=cx+(px-W/2)/s,y=cy+(py-H/2)/s;s=Math.min(Math.max(s*f,s0),ZM);cx=x-(px-W/2)/s;cy=y-(py-H/2)/s;req()};
@@ -142,10 +142,27 @@ const trip=()=>{const v=vis(),G=BG.map(g=>[...g,g[5](v)]),n=G.filter(g=>g[6]>=g[
  <section class="w"><h2>Huy hiệu</h2><ul class="grid">${G.map(g=>{const ok=g[6]>=g[4];return`<li class="${ok?'got':'lock'}">${plate(g[1])}<h3>${g[2]}</h3><p>${g[3]}</p><p>${ok?'<b>Đã đạt</b>':`${g[6]} / ${g[4]}`}</p>${ok?'':`<span class="bar"><i style="width:${g[6]/g[4]*100}%"></i></span>`}</li>`}).join('')}</ul></section>
  ${v.length?`<section class="w"><h2>Nơi đã đến</h2><ul class="log">${v.sort((a,b)=>S.v[b.id].d.localeCompare(S.v[a.id].d)).map(b=>`<li><time datetime="${S.v[b.id].d}">${vd(S.v[b.id].d)}</time><div><a href="${U(b.id)}">${esc(b.n)}</a><p>${esc(S.v[b.id].n||b.pv)}</p></div></li>`).join('')}</ul></section>`:''}
  ${wl.length?`<section class="w"><h2>Muốn đến</h2><ul class="log">${wl.map(b=>`<li><time>${esc(b.pv)}</time><div><a href="${U(b.id)}">${esc(b.n)}</a></div></li>`).join('')}</ul></section>`:''}
- <section class="w"><div class="bk"><h2>Mang hành trình sang máy khác</h2><p>Hành trình chỉ lưu trong trình duyệt này, trang không nhận được. Sao chép đoạn mã dưới đây, rồi dán vào ô này trên máy mới.</p><label class="vh" for="code">Mã hành trình</label><textarea id="code" spellcheck="false">${v.length||wl.length?esc(JSON.stringify(S)):''}</textarea><div class="act"><button class="sec" id="cp">Sao chép</button><button class="sec" id="imp">Nạp mã đã dán</button></div></div></section>`;
+ <section class="w"><div class="bk" id="mang"><h2>Mang hành trình sang máy khác</h2><p>Hành trình chỉ lưu trong trình duyệt này, trang không nhận được. Sao chép đoạn mã dưới đây, rồi dán vào ô này trên máy mới. Trên iPhone, ứng dụng ở màn hình chính có bộ nhớ riêng với Safari, nên cũng cần chuyển bằng mã này.</p><label class="vh" for="code">Mã hành trình</label><textarea id="code" spellcheck="false">${v.length||wl.length?esc(JSON.stringify(S)):''}</textarea><div class="act"><button class="sec" id="cp">Sao chép</button><button class="sec" id="imp">Nạp mã đã dán</button></div></div></section>`;
  $('#cp').onclick=async()=>{const c=$('#code');try{await navigator.clipboard.writeText(c.value);toast('Đã sao chép.')}catch{c.select();toast('Hãy tự sao chép đoạn đang chọn.')}};
  $('#imp').onclick=()=>{try{const o=clean(JSON.parse($('#code').value));if(!Object.keys(o.v).length&&!o.w.length)throw 0;S={v:{...S.v,...o.v},w:[...new Set([...S.w,...o.w])].filter(i=>!o.v[i]&&!S.v[i])};save();trip();toast('Đã nạp hành trình.')}catch{toast('Mã chưa đúng. Hãy dán lại cả đoạn.')}}};
 
-trip();
+trip();if(location.hash=='#mang')$('#mang').scrollIntoView();
 }
+}
+
+// ---- cài lên điện thoại, chạy khi mất mạng
+{
+const $=s=>document.querySelector(s),APP=navigator.standalone===true||matchMedia('(display-mode: standalone)').matches,UA=navigator.userAgent,IOS=/iPhone|iPad|iPod/.test(UA)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),AND=/Android/.test(UA);
+let dp=null;const an=()=>{try{return localStorage.getItem('btvn.cai')}catch{}};
+const ve=()=>{const c=$('#cai'),n=$('#cai-nut');if(n)n.hidden=!dp||APP;
+ if(c&&!APP&&!an()&&(dp||IOS||AND)){c.hidden=false;c.innerHTML=`<img src="/assets/icon-192.png" width="44" height="44" alt=""><p><b>Cài lên điện thoại</b><br>Xem được cả khi mất mạng.</p>${dp?'<button class="sec" id="cai-go2">Cài</button>':'<a class="sec" href="/cai-dat/">Cách cài</a>'}<button id="cai-x" aria-label="Ẩn lời mời cài">✕</button>`;if(dp)$('#cai-go2').onclick=cai;$('#cai-x').onclick=()=>{c.hidden=true;try{localStorage.setItem('btvn.cai','1')}catch{}}}else if(c)c.hidden=true};
+const cai=async()=>{const e=dp;if(!e)return;dp=null;e.prompt();await e.userChoice.catch(()=>{});ve()};
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;ve()});addEventListener('appinstalled',()=>{dp=null;try{localStorage.setItem('btvn.cai','1')}catch{}ve()});
+if($('#cai-go'))$('#cai-go').onclick=cai;if($('#cai-ok'))$('#cai-ok').hidden=!APP;if(AND&&$('#os-and'))$('#os-ios').before($('#os-and'));ve();
+if(APP)navigator.storage?.persist?.().catch(()=>{});
+if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){
+ const moi=()=>{if($('#moi'))return;const d=document.createElement('div');d.id='moi';d.setAttribute('role','status');d.innerHTML='Trang có nội dung mới. <button>Tải lại</button>';d.lastChild.onclick=()=>location.reload();document.body.append(d)};
+ navigator.serviceWorker.addEventListener('message',e=>{if(e.data?.ver&&e.data.ver!==document.body.dataset.v)moi()});
+ const dk=()=>navigator.serviceWorker.register('/sw.js').then(r=>{let t=Date.now();document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-t>6e5){t=Date.now();r.update().catch(()=>{})}})}).catch(()=>{});
+ document.readyState==='complete'?dk():addEventListener('load',dk)}
 }

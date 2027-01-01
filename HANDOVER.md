@@ -10,6 +10,10 @@ Trang cá nhân giới thiệu các bảo tàng ở Việt Nam: bản đồ, tì
 Một dòng trong bao-tang.json, một khối trong bai.txt, ảnh 800px ở `public/assets/img/`, ảnh chia sẻ 1200×630 ở `public/assets/og/{id}.jpg`, rồi `npm run check`. Cả đợt bài: `python3 tools/nhap-bai.py <dot-N> <ngày> [sửa.py]`.
 ## Triển khai
 `CLOUDFLARE_API_TOKEN=x CLOUDFLARE_ACCOUNT_ID=... npm run deploy:embed` (máy đám mây, proxy tự thay khóa). Worker `baotangvietnam`, tài khoản nddzungx@gmail.com. Xong thì gửi IndexNow.
+## Cài lên điện thoại (PWA)
+- `src/sw.js` (chạy khi mất mạng), `src/cai.js` (lời mời cài, báo có nội dung mới), `src/cai-dat.html` (hướng dẫn), `manifest.webmanifest` do bản dựng tạo. Mã phiên bản tự đổi theo nội dung, không cần sửa tay.
+- Trang luôn lấy mạng trước, nên bài mới hiện ngay. Không đổi tên khóa `btvn.1` trong localStorage: đó là check-in của người xem.
+- Muốn bỏ service worker: thay `src/sw.js` bằng bản tự gỡ (unregister), không xóa tệp `/sw.js`, vì máy đã cài sẽ giữ bản cũ.
 ## Theo dõi truy cập
 - Số liệu xem ở https://myweb.nguyenducdung.com (kho my-webs-traffic), lấy từ Cloudflare Web Analytics. Cloudflare tự gắn mã đếm vào trang; CSP phải giữ `https://static.cloudflareinsights.com` trong `script-src`, và không thêm `no-transform` vào Cache-Control của trang, nếu không sẽ mất số liệu.
 - Sau một ngày vẫn chưa có số: Cloudflare > Web Analytics > Add a site > baotangvietnam.com.
