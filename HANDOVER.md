@@ -22,3 +22,6 @@ Một dòng trong bao-tang.json, một khối trong bai.txt, ảnh 800px ở `pu
 - Bản đồ luôn đủ Hoàng Sa, Trường Sa, ghi "(Việt Nam)". Nền: Natural Earth; vị trí: OpenStreetMap.
 - Vị trí và check-in chỉ ở trên máy người xem. Nếu sau này làm đăng nhập: vị trí định vị là dữ liệu nhạy cảm (Nghị định 356/2025/NĐ-CP, Điều 4), lưu trên máy chủ nước ngoài phải lập hồ sơ đánh giá tác động (Luật 91/2025/QH15, Điều 20, 21). Xem lại luật trước khi làm.
 - Không xóa `public/google96efb6551761e2cf.html` (xác minh Google Search Console). Khóa IndexNow: `src/indexnow.txt`.
+
+## Logo
+src/logo/logo.svg (góc bo) và logo-vuong.svg (kín nền, cho iPhone và biểu tượng maskable). Mái nhà Việt, hai cột và ghim bản đồ vàng. Đổi logo: sửa hai tệp này, chạy `node tools/logo.cjs` rồi build. Hai phương án dự phòng: /mnt/project-files/bao-tang-viet-nam/logo/.
