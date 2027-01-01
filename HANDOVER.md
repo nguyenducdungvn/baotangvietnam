@@ -38,3 +38,4 @@ src/logo/logo.svg (góc bo) và logo-vuong.svg (kín nền, cho iPhone và biể
 
 ## Tab Nghề bảo tàng
 - `tools/nghe.mjs` dựng `/nghe/` và `/nghe/{id}/` từ `src/nghe.json` [{id, ten, nhom: don-khach|hien-vat|van-hanh|thi-truong, hoc, bao_tang:[id], nguon:[[tên, link]], ngay, ph}] và `src/nghe.txt` (dạng như `bai.txt`). Chưa có nghề nào thì trang và mục trình đơn không hiện. Mã bộ đếm là `nghe/{id}`: không đổi id.
+- Mốc sửa bài nghề: 1/3/2027 (Luật 51/2026/QH16) sửa quan-ly-bao-tang, tu-bo-di-tich; 1/7/2027 (Luật 29/2026/QH16, hạn xếp lương theo Luật Viên chức) sửa dau-gia-vien, di-san-vien.

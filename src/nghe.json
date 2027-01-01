@@ -1,1 +1,458 @@
-[]
+[
+ {
+  "id": "thuyet-minh-vien",
+  "ten": "Thuyết minh viên",
+  "nhom": "don-khach",
+  "hoc": "Nhận nhiều ngành đại học như lịch sử, bảo tàng, văn hóa, du lịch, ngoại ngữ (theo đợt tuyển của Bảo tàng TP.HCM, 11/2026).",
+  "bao_tang": [
+   "bao-tang-tp-hcm"
+  ],
+  "nguon": [
+   [
+    "Luật Di sản văn hóa 45/2024/QH15, Điều 75: hoạt động giáo dục của bảo tàng",
+    "https://hethongphapluat.com/law-no-45-2024-qh15-dated-november-23-2024-on-cultural-heritage/dieu-75"
+   ],
+   [
+    "Báo Nhân Dân, Chuyện về những hướng dẫn viên nơi quê Bác",
+    "https://special.nhandan.vn/chuyen-ve-nhung-huong-dan-vien-noi-que-Bac/index.html"
+   ],
+   [
+    "Bảo tàng Thành phố Hồ Chí Minh, thông báo tuyển dụng viên chức, 16/11/2026",
+    "https://hcmc-museum.edu.vn/luu-tru/5518"
+   ],
+   [
+    "Luật số 51/2026/QH16 (21/11/2026), hiệu lực chính từ 1/3/2027",
+    "https://luatvietnam.vn/thuong-mai/luat-so-51-2026-qh16-sua-doi-luat-the-duc-the-thao-luat-du-lich-luat-thu-vien-luat-dien-anh-luat-di-san-van-hoa-luat-quang-cao-luat-bao-chi-459545-d1.html"
+   ],
+   [
+    "Báo Văn Hóa, Bao giờ mới thực sự \"kinh doanh bảo tàng\"?, 2/7/2025",
+    "https://baovanhoa.vn/van-hoa/bao-gio-moi-thuc-su-kinh-doanh-bao-tang-148358.html"
+   ]
+  ],
+  "ngay": "2027-01-01"
+ },
+ {
+  "id": "giao-duc-bao-tang",
+  "ten": "Cán bộ giáo dục bảo tàng",
+  "nhom": "don-khach",
+  "hoc": "Đi từ sư phạm, lịch sử, bảo tàng học hoặc văn hóa học.",
+  "bao_tang": [
+   "bao-tang-lich-su-quoc-gia",
+   "bao-tang-tp-hcm"
+  ],
+  "nguon": [
+   [
+    "Thông tư 05/2025/TT-BVHTTDL về nhiệm vụ chuyên môn của bảo tàng, hiệu lực từ 1/7/2025",
+    "https://hue.gov.vn/Portals/0/Uploads/VBPL/Nam2025/Thang6/05-bvhttdl.pdf"
+   ],
+   [
+    "Tiền Phong, Bảo tàng Lịch sử quốc gia đổi mới giáo dục di sản, 1/9/2026",
+    "https://tienphong.vn/bao-tang-lich-su-quoc-gia-tien-phong-doi-moi-giao-duc-di-san-cho-the-he-tre-post1852752.tpo"
+   ],
+   [
+    "Báo Văn Hóa, Bao giờ mới thực sự \"kinh doanh bảo tàng\"?, 2/7/2025",
+    "https://baovanhoa.vn/van-hoa/bao-gio-moi-thuc-su-kinh-doanh-bao-tang-148358.html"
+   ],
+   [
+    "Tuyển sinh số, ngành Bảo tàng học, cập nhật 2018",
+    "https://tuyensinhso.vn/nhom-nganh-dao-tao/nganh-bao-tang-hoc-c16544.html"
+   ]
+  ],
+  "ngay": "2027-01-01"
+ },
+ {
+  "id": "giam-tuyen",
+  "ten": "Giám tuyển",
+  "nhom": "hien-vat",
+  "hoc": "Tính đến 11/2025, báo chí ghi nhận trong nước chưa có trường đào tạo chuyên ngành giám tuyển.",
+  "bao_tang": [],
+  "nguon": [
+   [
+    "Sài Gòn Giải Phóng, Khoảng trống \"người kể chuyện\" cho di sản, 17/5/2026",
+    "https://www.sggp.org.vn/khoang-trong-nguoi-ke-chuyen-cho-di-san-post852997.html"
+   ],
+   [
+    "Sài Gòn Giải Phóng, Giám tuyển nghệ thuật, bao giờ cho đến chuyên nghiệp, 6/11/2025",
+    "https://www.sggp.org.vn/giam-tuyen-nghe-thuat-bao-gio-cho-den-chuyen-nghiep-post821935.html"
+   ],
+   [
+    "Báo Văn Hóa, Nâng cao năng lực giám tuyển, 29/6/2025",
+    "https://baovanhoa.vn/van-hoa/nang-cao-nang-luc-giam-tuyen-dinh-hinh-bao-tang-tuong-lai-147437.html"
+   ]
+  ],
+  "ngay": "2027-01-01"
+ },
+ {
+  "id": "suu-tam-hien-vat",
+  "ten": "Cán bộ sưu tầm hiện vật",
+  "nhom": "hien-vat",
+  "hoc": "Đi từ lịch sử, khảo cổ, dân tộc học, bảo tàng học hoặc Hán Nôm.",
+  "bao_tang": [
+   "bao-tang-da-nang"
+  ],
+  "nguon": [
+   [
+    "Luật Di sản văn hóa 45/2024/QH15, Điều 71: hoạt động sưu tầm",
+    "https://hethongphapluat.com/law-no-45-2024-qh15-dated-november-23-2024-on-cultural-heritage/dieu-71"
+   ],
+   [
+    "Luật Di sản văn hóa 45/2024/QH15, Điều 9: các hành vi bị nghiêm cấm",
+    "https://hethongphapluat.com/law-no-45-2024-qh15-dated-november-23-2024-on-cultural-heritage/dieu-9"
+   ],
+   [
+    "Thông tư 05/2025/TT-BVHTTDL về nhiệm vụ chuyên môn của bảo tàng, hiệu lực từ 1/7/2025",
+    "https://hue.gov.vn/Portals/0/Uploads/VBPL/Nam2025/Thang6/05-bvhttdl.pdf"
+   ],
+   [
+    "Thông tư 18/2026/TT-BVHTTDL (26/6/2026) về định mức dịch vụ của bảo tàng công lập",
+    "https://luatvietnam.vn/van-hoa/thong-tu-18-2026-tt-bvhttdl-quy-dinh-dinh-muc-kinh-te-ky-thuat-bao-tang-cong-lap-440227-d1.html"
+   ],
+   [
+    "Báo Văn Hóa, Những người \"giữ sử bằng tay\", 16/10/2024",
+    "https://baovanhoa.vn/van-hoa/nhung-nguoi-giu-su-bang-tay-108596.html"
+   ]
+  ],
+  "ngay": "2027-01-01"
+ },
+ {
+  "id": "kiem-ke-thu-kho",
+  "ten": "Cán bộ kiểm kê, thủ kho hiện vật",
+  "nhom": "hien-vat",
+  "hoc": "Bằng đại học thuộc các ngành liên quan đến di sản (theo đợt tuyển của Bảo tàng TP.HCM, 11/2026).",
+  "bao_tang": [
+   "bao-tang-tp-hcm"
+  ],
+  "nguon": [
+   [
+    "Luật Di sản văn hóa 45/2024/QH15, Điều 72: hoạt động kiểm kê, tư liệu hóa",
+    "https://hethongphapluat.com/law-no-45-2024-qh15-dated-november-23-2024-on-cultural-heritage/dieu-72"
+   ],
+   [
+    "Thông tư 05/2025/TT-BVHTTDL về nhiệm vụ chuyên môn của bảo tàng, hiệu lực từ 1/7/2025",
+    "https://hue.gov.vn/Portals/0/Uploads/VBPL/Nam2025/Thang6/05-bvhttdl.pdf"
+   ],
+   [
+    "Báo Hà Tĩnh, Kể chuyện bảo quản cổ vật ở Hà Tĩnh, 7/3/2022",
+    "https://baohatinh.vn/ke-chuyen-bao-quan-co-vat-o-ha-tinh-post227468.html"
+   ],
+   [
+    "Bảo tàng Thành phố Hồ Chí Minh, thông báo tuyển dụng viên chức, 16/11/2026",
+    "https://hcmc-museum.edu.vn/luu-tru/5518"
+   ]
+  ],
+  "ngay": "2027-01-01"
+ },
+ {
+  "id": "bao-quan-hien-vat",
+  "ten": "Cán bộ bảo quản hiện vật",
+  "nhom": "hien-vat",
+  "hoc": "Đi từ bảo tàng học, hoặc từ hóa, sinh, vật liệu rồi học thêm về di sản.",
+  "bao_tang": [
+   "bao-tang-lich-su-quoc-gia",
+   "bao-tang-da-nang"
+  ],
+  "nguon": [
+   [
+    "Luật Di sản văn hóa 45/2024/QH15, Điều 73: hoạt động bảo quản",
+    "https://hethongphapluat.com/law-no-45-2024-qh15-dated-november-23-2024-on-cultural-heritage/dieu-73"
+   ],
+   [
+    "Thông tư 05/2025/TT-BVHTTDL về nhiệm vụ chuyên môn của bảo tàng, hiệu lực từ 1/7/2025",
+    "https://hue.gov.vn/Portals/0/Uploads/VBPL/Nam2025/Thang6/05-bvhttdl.pdf"
+   ],
+   [
+    "Bảo tàng Lịch sử quốc gia, bài về bảo quản bằng đông lạnh sâu",
+    "https://baotanglichsu.vn/DataFiles/2026/02/News/Tieng%20Viet/6.2.2026/Thong%20bao%20KH/007.pdf"
+   ],
+   [
+    "Bảo tàng Lịch sử quốc gia, trang giới thiệu công tác bảo quản (tiếng Anh)",
+    "https://baotanglichsuquocgia.vn/en/Articles/3165/preservation"
+   ],
+   [
+    "Báo Văn Hóa, Những người \"giữ sử bằng tay\", 16/10/2024",
+    "https://baovanhoa.vn/van-hoa/nhung-nguoi-giu-su-bang-tay-108596.html"
+   ],
+   [
+    "Tuyển sinh số, ngành Bảo tàng học, cập nhật 2018",
+    "https://tuyensinhso.vn/nhom-nganh-dao-tao/nganh-bao-tang-hoc-c16544.html"
+   ]
+  ],
+  "ngay": "2027-01-01"
+ },
+ {
+  "id": "phuc-che-hien-vat",
+  "ten": "Chuyên viên phục chế hiện vật",
+  "nhom": "hien-vat",
+  "hoc": "Mỹ thuật hoặc nghề thủ công, học song song khoa học vật liệu; cuối 2023 các trường mỹ thuật chưa có chuyên ngành phục chế.",
+  "bao_tang": [
+   "my-thuat-viet-nam",
+   "bao-tang-lich-su-quoc-gia"
+  ],
+  "nguon": [
+   [
+    "Luật Di sản văn hóa 45/2024/QH15, Điều 47: bảo quản, phục chế",
+    "https://hethongphapluat.com/law-no-45-2024-qh15-dated-november-23-2024-on-cultural-heritage/dieu-47"
+   ],
+   [
+    "Luật Di sản văn hóa 45/2024/QH15, Điều 80: kinh doanh, bảo quản, phục chế di vật, cổ vật",
+    "https://hethongphapluat.com/law-no-45-2024-qh15-dated-november-23-2024-on-cultural-heritage/dieu-80"
+   ],
+   [
+    "Nghị định 308/2025/NĐ-CP (28/11/2025), hiệu lực từ 15/1/2026",
+    "https://hethongphapluat.com/nghi-dinh-308-2025-nd-cp-huong-dan-va-bien-phap-to-chuc-luat-di-san-van-hoa.html"
+   ],
+   [
+    "Thông tư 05/2025/TT-BVHTTDL về nhiệm vụ chuyên môn của bảo tàng, hiệu lực từ 1/7/2025",
+    "https://hue.gov.vn/Portals/0/Uploads/VBPL/Nam2025/Thang6/05-bvhttdl.pdf"
+   ],
+   [
+    "VOV, Phục chế tranh như \"chọn mặt gửi vàng\", 26/2/2020",
+    "https://vov.vn/van-hoa-giai-tri/phuc-che-tranh-nhu-chon-mat-gui-vang-1014389.vov"
+   ],
+   [
+    "Sài Gòn Giải Phóng, Nỗi lo bảo quản, phục chế tác phẩm nghệ thuật, 1/12/2023",
+    "https://www.sggp.org.vn/noi-lo-bao-quan-phuc-che-tac-pham-nghe-thuat-post716447.html"
+   ]
+  ],
+  "ngay": "2027-01-01"
+ },
+ {
+  "id": "so-hoa-hien-vat",
+  "ten": "Chuyên viên số hóa hiện vật",
+  "nhom": "hien-vat",
+  "hoc": "Tính đến 12/2025 chưa có ngành đào tạo riêng về di sản số; đi từ công nghệ, nhiếp ảnh hoặc di sản.",
+  "bao_tang": [
+   "bao-tang-lich-su-quoc-gia"
+  ],
+  "nguon": [
+   [
+    "Tô Thị Thúy Lâm, Một số ứng dụng công nghệ 3D, Thông báo khoa học Bảo tàng Lịch sử quốc gia, 2016",
+    "https://baotanglichsu.vn/DataFiles/asset/upload/data_hung_/thong_bao_khoa_hoc/so_1_nam_2016/To_Thi_Thuy_Lam_-_Mot_so_ung_dung_cong_nghe_3D....pdf"
+   ],
+   [
+    "Bộ VHTTDL, phê duyệt Chương trình số hóa Di sản văn hóa Việt Nam giai đoạn 2021-2030, 2/12/2021",
+    "https://bvhttdl.gov.vn/phe-duyet-chuong-trinh-so-hoa-di-san-van-hoa-viet-nam-giai-doan-2021-2030-20211202203045238.htm"
+   ],
+   [
+    "Báo Nhân Dân, Số hóa di sản, 7/12/2025",
+    "https://nhandan.vn/so-hoa-di-san-post928518.html"
+   ],
+   [
+    "Báo Nhân Dân, Cần luồng gió mới cho bảo tàng TP.HCM",
+    "https://special.nhandan.vn/can-luong-gio-moi-cho-bao-tang-tp-hcm/index.html"
+   ],
+   [
+    "Nghị định 308/2025/NĐ-CP (28/11/2025), hiệu lực từ 15/1/2026",
+    "https://hethongphapluat.com/nghi-dinh-308-2025-nd-cp-huong-dan-va-bien-phap-to-chuc-luat-di-san-van-hoa.html"
+   ],
+   [
+    "Thông tư 05/2025/TT-BVHTTDL về nhiệm vụ chuyên môn của bảo tàng, hiệu lực từ 1/7/2025",
+    "https://hue.gov.vn/Portals/0/Uploads/VBPL/Nam2025/Thang6/05-bvhttdl.pdf"
+   ]
+  ],
+  "ngay": "2027-01-01"
+ },
+ {
+  "id": "tu-bo-di-tich",
+  "ten": "Người tu bổ di tích",
+  "nhom": "hien-vat",
+  "hoc": "Kiến trúc, xây dựng hoặc nghề thủ công; năm loại việc cần chứng chỉ hành nghề theo Nghị định 308/2025/NĐ-CP.",
+  "bao_tang": [],
+  "nguon": [
+   [
+    "Luật Di sản văn hóa 45/2024/QH15, Điều 78: tu bổ di tích",
+    "https://hethongphapluat.com/law-no-45-2024-qh15-dated-november-23-2024-on-cultural-heritage/dieu-78"
+   ],
+   [
+    "Nghị định 308/2025/NĐ-CP (28/11/2025), hiệu lực từ 15/1/2026",
+    "https://hethongphapluat.com/nghi-dinh-308-2025-nd-cp-huong-dan-va-bien-phap-to-chuc-luat-di-san-van-hoa.html"
+   ],
+   [
+    "Thông tư 05/2025/TT-BVHTTDL về nhiệm vụ chuyên môn của bảo tàng, hiệu lực từ 1/7/2025",
+    "https://hue.gov.vn/Portals/0/Uploads/VBPL/Nam2025/Thang6/05-bvhttdl.pdf"
+   ],
+   [
+    "Luật số 51/2026/QH16 (21/11/2026), hiệu lực chính từ 1/3/2027",
+    "https://luatvietnam.vn/thuong-mai/luat-so-51-2026-qh16-sua-doi-luat-the-duc-the-thao-luat-du-lich-luat-thu-vien-luat-dien-anh-luat-di-san-van-hoa-luat-quang-cao-luat-bao-chi-459545-d1.html"
+   ]
+  ],
+  "ngay": "2027-01-01"
+ },
+ {
+  "id": "thiet-ke-trung-bay",
+  "ten": "Nhà thiết kế trưng bày",
+  "nhom": "van-hanh",
+  "hoc": "Đi từ thiết kế nội thất, đồ họa, kiến trúc hoặc mỹ thuật ứng dụng.",
+  "bao_tang": [],
+  "nguon": [
+   [
+    "Thông tư 05/2025/TT-BVHTTDL về nhiệm vụ chuyên môn của bảo tàng, hiệu lực từ 1/7/2025",
+    "https://hue.gov.vn/Portals/0/Uploads/VBPL/Nam2025/Thang6/05-bvhttdl.pdf"
+   ],
+   [
+    "Nguyễn Hoàng Hưng, Nghệ thuật thiết kế đồ họa trong trưng bày bảo tàng ở Việt Nam hiện nay, 2020",
+    "https://vjol.info.vn/tcgiaoducnghethuat/article/download/79957/68045"
+   ]
+  ],
+  "ngay": "2027-01-01"
+ },
+ {
+  "id": "di-san-vien",
+  "ten": "Di sản viên",
+  "nhom": "van-hanh",
+  "hoc": "Bằng đại học cho hạng III, trung cấp cho hạng IV, kèm chứng chỉ bồi dưỡng (Thông tư 16/2021/TT-BVHTTDL).",
+  "bao_tang": [
+   "bao-tang-tp-hcm"
+  ],
+  "nguon": [
+   [
+    "Thông tư 16/2021/TT-BVHTTDL về di sản viên",
+    "https://vcci.com.vn/van-ban-phap-luat/thong-tu-162021tt-bvhttdl-quy-dinh-ve-ma-so-tieu-chuan-chuc-danh-nghe-nghiep-va-xep-luong-vien-chuc-chuyen-nganh-di-san-van-hoa"
+   ],
+   [
+    "Thông tư 15/2025/TT-BVHTTDL, hiệu lực từ 15/1/2026",
+    "https://hethongphapluat.com/thong-tu-15-2025-tt-bvhttdl-ecdcef1283356209143ddf602dcfc161.html"
+   ],
+   [
+    "Tạp chí Công Thương, lương cơ sở 2.530.000 đồng từ 1/7/2026",
+    "https://tapchicongthuong.vn/chinh-thuc-tang-luong-co-so-len-2-530-000-dong-thang-tu-01-7-2026-518417.htm"
+   ],
+   [
+    "Luật Viên chức số 129/2025/QH15, hiệu lực từ 1/7/2026",
+    "https://luatvietnam.vn/can-bo/luat-vien-chuc-2025-so-129-2025-qh15-421935-d1.html"
+   ],
+   [
+    "Bảo tàng Thành phố Hồ Chí Minh, thông báo tuyển dụng viên chức, 16/11/2026",
+    "https://hcmc-museum.edu.vn/luu-tru/5518"
+   ],
+   [
+    "HOCMAI, đề án tuyển sinh Trường Đại học Văn hóa Hà Nội 2026",
+    "https://huongnghiep.hocmai.vn/de-an/truong-dai-hoc-van-hoa-ha-noi"
+   ],
+   [
+    "Tuyensinh247, điểm chuẩn ngành Bảo tàng học",
+    "https://diemthi.tuyensinh247.com/nganh-dao-tao/bao-tang-hoc-393.html"
+   ],
+   [
+    "HOCMAI, đề án tuyển sinh Trường Đại học Văn hóa TP.HCM 2026",
+    "https://huongnghiep.hocmai.vn/de-an/truong-dai-hoc-van-hoa-tphcm"
+   ],
+   [
+    "Báo Văn Hóa, tuyển sinh văn hóa nghệ thuật 2025, 16/5/2025",
+    "https://baovanhoa.vn/doi-song/mo-duong-cho-bao-ton-va-sang-tao-135003.html"
+   ],
+   [
+    "Đại học Quốc gia Hà Nội, chương trình đào tạo Quản trị tài nguyên di sản",
+    "https://sis.vnu.edu.vn/userfiles/files/Q%C4%90%20ban%20h%C3%A0nh%20c%E1%BB%AD%20nh%C3%A2n/2023%20CTDT-nganh-Quan-tri-tai-nguyen-di-san.pdf"
+   ]
+  ],
+  "ngay": "2027-01-01"
+ },
+ {
+  "id": "quan-ly-bao-tang",
+  "ten": "Người quản lý bảo tàng",
+  "nhom": "van-hanh",
+  "hoc": "Thường đi lên từ công việc chuyên môn, học thêm về tài chính, nhân sự và luật di sản.",
+  "bao_tang": [
+   "chung-tich-chien-tranh",
+   "bao-tang-ao-dai"
+  ],
+  "nguon": [
+   [
+    "Luật Di sản văn hóa 45/2024/QH15, Điều 68: nhiệm vụ của bảo tàng",
+    "https://hethongphapluat.com/law-no-45-2024-qh15-dated-november-23-2024-on-cultural-heritage/dieu-68"
+   ],
+   [
+    "Luật Di sản văn hóa 45/2024/QH15, Điều 67: giấy phép bảo tàng ngoài công lập",
+    "https://hethongphapluat.com/law-no-45-2024-qh15-dated-november-23-2024-on-cultural-heritage/dieu-67"
+   ],
+   [
+    "Luật số 51/2026/QH16 (21/11/2026), hiệu lực chính từ 1/3/2027",
+    "https://luatvietnam.vn/thuong-mai/luat-so-51-2026-qh16-sua-doi-luat-the-duc-the-thao-luat-du-lich-luat-thu-vien-luat-dien-anh-luat-di-san-van-hoa-luat-quang-cao-luat-bao-chi-459545-d1.html"
+   ],
+   [
+    "Thông tư 05/2025/TT-BVHTTDL về nhiệm vụ chuyên môn của bảo tàng, hiệu lực từ 1/7/2025",
+    "https://hue.gov.vn/Portals/0/Uploads/VBPL/Nam2025/Thang6/05-bvhttdl.pdf"
+   ],
+   [
+    "Báo Văn Hóa, Bao giờ mới thực sự \"kinh doanh bảo tàng\"?, 2/7/2025",
+    "https://baovanhoa.vn/van-hoa/bao-gio-moi-thuc-su-kinh-doanh-bao-tang-148358.html"
+   ]
+  ],
+  "ngay": "2027-01-01"
+ },
+ {
+  "id": "giam-dinh-co-vat",
+  "ten": "Chuyên gia giám định cổ vật",
+  "nhom": "thi-truong",
+  "hoc": "Đại học ngành liên quan cùng ít nhất 5 năm trong nghề, hoặc thành viên hội nghề nghiệp với ít nhất 10 năm trong nghề; cả hai đều cần công trình công bố (Điều 41 Luật Di sản văn hóa).",
+  "bao_tang": [],
+  "nguon": [
+   [
+    "Luật Di sản văn hóa 45/2024/QH15, Điều 41: giám định di vật, cổ vật",
+    "https://hethongphapluat.com/law-no-45-2024-qh15-dated-november-23-2024-on-cultural-heritage/dieu-41"
+   ],
+   [
+    "Luật Di sản văn hóa 45/2024/QH15, Điều 79: kinh doanh dịch vụ giám định",
+    "https://hethongphapluat.com/law-no-45-2024-qh15-dated-november-23-2024-on-cultural-heritage/dieu-79"
+   ],
+   [
+    "Nghị định 308/2025/NĐ-CP (28/11/2025), hiệu lực từ 15/1/2026",
+    "https://hethongphapluat.com/nghi-dinh-308-2025-nd-cp-huong-dan-va-bien-phap-to-chuc-luat-di-san-van-hoa.html"
+   ],
+   [
+    "Sài Gòn Giải Phóng, Thẩm định đồ cổ: thiếu người, thiếu cả niềm tin, 22/11/2023",
+    "https://www.sggp.org.vn/khoi-nguon-gia-tri-tram-nam-bai-2-tham-dinh-do-co-thieu-nguoi-thieu-ca-niem-tin-post715145.html"
+   ]
+  ],
+  "ngay": "2027-01-01"
+ },
+ {
+  "id": "tham-dinh-gia-nghe-thuat",
+  "ten": "Người thẩm định giá tác phẩm, cổ vật",
+  "nhom": "thi-truong",
+  "hoc": "Muốn hành nghề thẩm định giá theo Luật Giá: bằng đại học, chứng chỉ đào tạo nghiệp vụ, thi lấy thẻ.",
+  "bao_tang": [],
+  "nguon": [
+   [
+    "Luật Giá 16/2023/QH15, văn bản hợp nhất tháng 12/2026",
+    "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/12/209-vbhn-vpqh.signed.pdf"
+   ],
+   [
+    "VietNamNet, Yếu tố nào làm nên giá trị một bức tranh, 5/3/2024",
+    "https://vietnamnet.vn/yeu-to-nao-lam-nen-gia-tri-mot-buc-tranh-2251536.html"
+   ],
+   [
+    "Báo Đấu thầu, Hợp tác đấu giá nghệ thuật, 14/4/2026",
+    "https://baodauthau.vn/hop-tac-dau-gia-nghe-thuat-huong-toi-chuyen-nghiep-minh-bach-va-hoi-nhap-quoc-te-post197043.html"
+   ]
+  ],
+  "ngay": "2027-01-01"
+ },
+ {
+  "id": "dau-gia-vien",
+  "ten": "Đấu giá viên",
+  "nhom": "thi-truong",
+  "hoc": "Bằng đại học, khóa đào tạo nghề 6 tháng, tập sự 6 tháng, đạt kiểm tra và có chứng chỉ hành nghề.",
+  "bao_tang": [],
+  "nguon": [
+   [
+    "Luật Đấu giá tài sản số 29/2026/QH16, hiệu lực từ 1/7/2027",
+    "https://luatvietnam.vn/tu-phap/luat-dau-gia-tai-san-2026-so-29-2026-qh16-460235-d1.html"
+   ],
+   [
+    "Luật Đấu giá tài sản 2016 đã sửa đổi, văn bản hợp nhất 104/VBHN-VPQH năm 2026",
+    "https://luatvietnam.vn/tai-chinh/van-ban-hop-nhat-104-vbhn-vpqh-2026-luat-dau-gia-tai-san-433124-d5.html"
+   ],
+   [
+    "Đại biểu Nhân dân, Giám tuyển trong đấu giá tranh đương đại, 10/2/2026",
+    "https://daibieunhandan.vn/giam-tuyen-trong-dau-gia-tranh-duong-dai-bao-chung-hoc-thuat-cho-gia-tri-nghe-thuat-10406552.html"
+   ],
+   [
+    "Học viện Tư pháp, lớp bồi dưỡng nghiệp vụ của đấu giá viên, 2025",
+    "https://portalmedia.moj.gov.vn/api/v1/files/tb-chieu-sinh-dau-gia-vien-6-019bbbca240772ee9fa2ef59926ddd2d.doc"
+   ]
+  ],
+  "ngay": "2027-01-01"
+ }
+]
