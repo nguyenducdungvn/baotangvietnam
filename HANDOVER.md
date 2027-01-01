@@ -13,3 +13,4 @@ Một dòng trong bao-tang.json, một khối trong bai.txt, ảnh 800px ở `pu
 - Không ghi giờ mở cửa, giá vé. Mọi dữ kiện phải có nguồn. Ảnh phải có giấy phép cho dùng lại.
 - Bản đồ luôn đủ Hoàng Sa, Trường Sa, ghi "(Việt Nam)". Nền: Natural Earth; vị trí: OpenStreetMap.
 - Vị trí và check-in chỉ ở trên máy người xem. Nếu sau này làm đăng nhập: vị trí định vị là dữ liệu nhạy cảm (Nghị định 356/2025/NĐ-CP, Điều 4), lưu trên máy chủ nước ngoài phải lập hồ sơ đánh giá tác động (Luật 91/2025/QH15, Điều 20, 21). Xem lại luật trước khi làm.
+- Không xóa `public/google96efb6551761e2cf.html` (xác minh Google Search Console). Khóa IndexNow: `src/indexnow.txt`.
