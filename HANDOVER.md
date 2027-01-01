@@ -10,6 +10,9 @@ Trang cá nhân giới thiệu các bảo tàng ở Việt Nam: bản đồ, tì
 Một dòng trong bao-tang.json, một khối trong bai.txt, ảnh 800px ở `public/assets/img/`, ảnh chia sẻ 1200×630 ở `public/assets/og/{id}.jpg`, rồi `npm run check`.
 ## Triển khai
 `CLOUDFLARE_API_TOKEN=x CLOUDFLARE_ACCOUNT_ID=... npm run deploy:embed` (máy đám mây, proxy tự thay khóa). Worker `baotangvietnam`, tài khoản nddzungx@gmail.com. Xong thì gửi IndexNow.
+## Theo dõi truy cập
+- Số liệu xem ở https://myweb.nguyenducdung.com (kho my-webs-traffic), lấy từ Cloudflare Web Analytics. Cloudflare tự gắn mã đếm vào trang; CSP phải giữ `https://static.cloudflareinsights.com` trong `script-src`, và không thêm `no-transform` vào Cache-Control của trang, nếu không sẽ mất số liệu.
+- Sau một ngày vẫn chưa có số: Cloudflare > Web Analytics > Add a site > baotangvietnam.com.
 ## Quy tắc
 - Không ghi giờ mở cửa, giá vé. Mọi dữ kiện phải có nguồn. Ảnh phải có giấy phép cho dùng lại.
 - Bản đồ luôn đủ Hoàng Sa, Trường Sa, ghi "(Việt Nam)". Nền: Natural Earth; vị trí: OpenStreetMap.
