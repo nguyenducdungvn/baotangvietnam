@@ -2,7 +2,7 @@
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
 const U=id=>'/bao-tang/'+id+'/';
 const CD={'lich-su':'Lịch sử','khao-co':'Khảo cổ','chien-tranh':'Chiến tranh','dan-toc':'Dân tộc','my-thuat':'Mỹ thuật','gom':'Gốm','nghe-thu-cong':'Nghề thủ công','am-thuc':'Ẩm thực','trang-phuc':'Trang phục','thien-nhien':'Thiên nhiên','y-hoc':'Y học','nhiep-anh':'Nhiếp ảnh','kien-truc':'Kiến trúc','lang-que':'Làng quê','khoa-hoc':'Khoa học','nhan-vat':'Nhân vật'};
-const MI={bac:'Miền Bắc',trung:'Miền Trung',nam:'Miền Nam'},TY={p:'Tư nhân',s:'Nhà nước','':'Chưa rõ loại'};
+const MI={bac:'Miền Bắc',trung:'Miền Trung',nam:'Miền Nam'},TY={p:'Tư nhân',s:'Nhà nước',d:'Di tích, nhà lưu niệm','':'Chưa rõ loại'};
 const nd=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d');
 // ---- hình vẽ kiểu đĩa men lam, dùng cho huy hiệu và nơi chưa có ảnh
 const MO={
@@ -22,6 +22,7 @@ const MO={
 'lang-que':'M24 37V17M24 19c-5 0-7-3-7-7 5 0 7 3 7 7zM24 26c-5 0-8-3-8-7 5 0 8 3 8 7zM24 26c5 0 8-3 8-7-5 0-8 3-8 7zM24 33c-5 0-8-3-8-7 5 0 8 3 8 7zM24 33c5 0 8-3 8-7-5 0-8 3-8 7z',
 'khoa-hoc':'M21 11h6M22 11v9l-8 13c-1 2 0 4 2 4h16c2 0 3-2 2-4l-8-13v-9M18 28h12',
 'nhan-vat':'M24 11a6 6 0 1 0 .01 0M12 37c0-8 5-12 12-12s12 4 12 12z',
+'bia':'M17 37V16c0-6 14-6 14 0v21M12 37h24M21 19h6M21 24h6M21 29h6',
 'chan':'M19 11c-5 1-5 8-3 12h6c2-5 1-12-3-12zM16 26c0 6 6 5 6 0zM30 17c-5 0-6 6-4 11h6c3-4 2-11-2-11zM26 31c0 6 6 5 6 0z',
 'nui':'M9 34 18 19l5 8 6-12 10 19zM13 38h22M31 12.500a2 2 0 1 0 .01 0',
 'la-ban':'M24 11a13 13 0 1 0 .01 0M29 19l-3 7-7 3 3-7z',

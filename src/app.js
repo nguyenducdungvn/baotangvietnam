@@ -19,6 +19,7 @@ const BG=[
 ['ba-mien','nui','Ba miền','Ghé cả miền Bắc, miền Trung và miền Nam',3,v=>new Set(v.map(b=>b.mi)).size],
 ['nam-tinh','kien-truc','Xê dịch','Ghé bảo tàng ở 5 tỉnh, thành',5,v=>new Set(v.map(b=>b.pv)).size],
 ['tu-nhan','kinh-lup','Kẻ tìm của lạ','Ghé 5 bảo tàng tư nhân',5,cnt(b=>b.t=='p')],
+['di-tich','bia','Người giữ ký ức','Ghé 3 di tích, nhà lưu niệm',3,cnt(b=>b.t=='d')],
 ['gom','gom','Mê gốm','Ghé 3 nơi có gốm',3,th('gom')],
 ['dan-toc','dan-toc','Khách nhà sàn','Ghé 3 nơi về các dân tộc',3,th('dan-toc')],
 ['lich-su','lich-su','Theo dấu lịch sử','Ghé 3 nơi về lịch sử',3,th('lich-su')],
@@ -45,7 +46,7 @@ const draw=()=>{if(!W)return;clamp();B.setAttribute('viewBox',`${cx-W/2/s} ${cy-
  // gộp các ghim nằm sát nhau
  const G=[];for(const b of rows){const[x,y]=scr(b.x,b.yy);const g=s<ZM*.98&&G.find(g=>Math.hypot(g.x-x,g.y-y)<30);if(g){g.b.push(b);g.x+=(x-g.x)/g.b.length;g.y+=(y-g.y)/g.b.length}else G.push({x,y,b:[b]})}
  const vG=G.filter(g=>g.x>-20&&g.y>-20&&g.x<W+20&&g.y<H+20);PN.classList.toggle('names',vG.length<26&&s>s0*1.5);
- const LB=[];PN.innerHTML=vG.map(g=>{const b=g.b[0],nm=b.n.replace('Bảo tàng ',''),lw=Math.min(150,nm.length*7.6+14)/2,lh=nm.length>19?40:23,ov=LB.some(o=>Math.abs(o.x-g.x)<o.lw+lw&&g.y+11<o.y+o.lh&&g.y+11+lh>o.y)||vG.some(o=>o!=g&&Math.abs(o.x-g.x)<lw+8&&o.y>g.y&&o.y<g.y+lh+18);if(!ov&&g.b.length<2)LB.push({x:g.x,y:g.y+11,lw,lh});const n=g.b.length,pos=`style="left:${g.x.toFixed(1)}px;top:${g.y.toFixed(1)}px"`;return n>1?`<button class="pin c${g.b.some(b=>b.id==hot)?' on':''}" ${pos} data-c="${g.b.map(b=>b.id)}" aria-label="${n} bảo tàng gần nhau, bấm để phóng to"><i>${n}</i></button>`:`<button class="pin ${b.t}${ov?' nl':''}${S.v[b.id]?' v':''}${b.id==hot?' on':''}" ${pos} data-id="${b.id}"><i>${S.v[b.id]?'✓':''}</i><span>${esc(nm)}</span></button>`}).join('');
+ const LB=[];PN.innerHTML=vG.map(g=>{const b=g.b[0],nm=b.n.replace(/^(Bảo tàng|Di tích) /,''),lw=Math.min(150,nm.length*7.6+14)/2,lh=nm.length>19?40:23,ov=LB.some(o=>Math.abs(o.x-g.x)<o.lw+lw&&g.y+11<o.y+o.lh&&g.y+11+lh>o.y)||vG.some(o=>o!=g&&Math.abs(o.x-g.x)<lw+8&&o.y>g.y&&o.y<g.y+lh+18);if(!ov&&g.b.length<2)LB.push({x:g.x,y:g.y+11,lw,lh});const n=g.b.length,pos=`style="left:${g.x.toFixed(1)}px;top:${g.y.toFixed(1)}px"`;return n>1?`<button class="pin c${g.b.some(b=>b.id==hot)?' on':''}" ${pos} data-c="${g.b.map(b=>b.id)}" aria-label="${n} nơi gần nhau, bấm để phóng to"><i>${n}</i></button>`:`<button class="pin ${b.t}${ov?' nl':''}${S.v[b.id]?' v':''}${b.id==hot?' on':''}" ${pos} data-id="${b.id}"><i>${S.v[b.id]?'✓':''}</i><span>${esc(nm)}</span></button>`}).join('');
  if(me){const[x,y]=scr(me.x,me.y);PN.insertAdjacentHTML('beforeend',`<div class="you" style="left:${x}px;top:${y}px"></div>`)}
  const kpx=s*K/111.32/Math.cos(inv(cx,cy)[0]*Math.PI/180),sk=[1,2,5,10,20,50,100,200].find(k=>k*kpx>56)||200;$('#sc').style.width=sk*kpx+'px';$('#sc').textContent=sk+' km';
  M.classList.toggle('z',s>s0*1.02)};
@@ -78,9 +79,9 @@ const F={mi:'',t:'',cd:'',v:''};$('#f-cd').innerHTML='<option value="">Mọi ch�
 const list=()=>{const Q=nd($('#q').value).replace(/[^a-z0-9]+/g,' ').trim().replace(/^bao tang /,''),q=Q.split(' ').filter(Boolean),sc=b=>!q.length||b.k1.includes(' '+Q)?0:q.every(w=>b.k1.includes(' '+w))?1:q.every(w=>b.k2.includes(' '+w))?2:Q.length>2&&b.k3.includes(' '+Q)?3:9;
  let r=BT.map(b=>[sc(b),b]).filter(([x,b])=>x<9&&(!F.mi||b.mi==F.mi)&&(!F.t||b.t==F.t)&&(!F.cd||b.cd.includes(F.cd))&&(!F.v||(F.v=='w'?S.w.includes(b.id):!!S.v[b.id]==(F.v=='1'))));
  if(me)for(const x of r)x[2]=km(me.la,me.ln,x[1].lat,x[1].lng);r.sort((a,b)=>me?a[2]-b[2]:a[0]-b[0]);rows=r.map(x=>x[1]);
- $('#cnt').textContent=r.length?r.length+' bảo tàng':'';$('#clr').hidden=!(q.length||Object.values(F).some(Boolean));
+ $('#cnt').textContent=r.length?r.length+' nơi':'';$('#clr').hidden=!(q.length||Object.values(F).some(Boolean));
  for(const k in F)$('#f-'+k).classList.toggle('on',!!F[k]);
- $('#list').innerHTML=r.length?r.map(([,b,d])=>row(b,d,!!S.v[b.id])).join(''):'<li class="none">Chưa có bảo tàng nào khớp. Thử từ ngắn hơn hoặc xóa bớt bộ lọc.</li>';req()};
+ $('#list').innerHTML=r.length?r.map(([,b,d])=>row(b,d,!!S.v[b.id])).join(''):'<li class="none">Chưa có nơi nào khớp. Thử từ ngắn hơn hoặc xóa bớt bộ lọc.</li>';req()};
 let full=0;$('#q').onfocus=()=>{if(full++)return;fetch('/assets/tim.json').then(r=>r.json()).then(j=>{for(const k in j)if(by[k])by[k].k3=' '+j[k];if($('#q').value)list()}).catch(()=>full=0)};
 $('#q').oninput=list;for(const k in F)$('#f-'+k).onchange=e=>{F[k]=e.target.value;list();if(rows.length&&!me){if(Object.values(F).some(Boolean))fit(rows);else{s=s0;req()}}};
 $('#clr').onclick=()=>{$('#q').value='';for(const k in F)$('#f-'+k).value=F[k]='';s=s0;list()};
