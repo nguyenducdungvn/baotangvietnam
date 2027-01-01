@@ -1,0 +1,18 @@
+<main id="v-ban-do">
+ <section class="map" aria-label="Bản đồ các bảo tàng">
+  <div id="map" tabindex="0" role="group" aria-label="Bản đồ Việt Nam. Dùng phím mũi tên để dời, phím cộng và trừ để phóng to, thu nhỏ."><svg id="base" aria-hidden="true"></svg><div id="pins"></div></div>
+  <div class="zoom"><button id="zi" aria-label="Phóng to">+</button><button id="zo" aria-label="Thu nhỏ">−</button><button id="zr" aria-label="Về toàn quốc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
+  <p id="sc" aria-hidden="true"></p>
+  <p class="key"><span><i class="k s"></i>Nhà nước</span><span><i class="k p"></i>Tư nhân</span><span><i class="k v"></i>Bạn đã đến</span></p>
+  <p id="tapmsg" hidden>Chạm vào chỗ bạn đứng trên bản đồ <button id="tapx">Thôi</button></p>
+ </section>
+ <section class="side" id="chinh">
+  <h1>Hôm nay đi bảo tàng nào?</h1>
+  <div class="find"><label class="vh" for="q">Tìm bảo tàng</label><input id="q" type="search" autocomplete="off" placeholder="Tên, tỉnh, chủ đề: gốm, Huế…"><button id="near"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.500C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></svg>Gần tôi</button></div>
+  <div id="loc" hidden></div>
+  <div class="fil"><select id="f-mi" aria-label="Miền"><option value="">Cả nước</option><option value="bac">Miền Bắc</option><option value="trung">Miền Trung</option><option value="nam">Miền Nam</option></select><select id="f-t" aria-label="Loại"><option value="">Mọi loại</option><option value="p">Tư nhân</option><option value="s">Nhà nước</option></select><select id="f-cd" aria-label="Chủ đề"></select><select id="f-v" aria-label="Đã đến hay chưa"><option value="">Đến hay chưa</option><option value="0">Chưa đến</option><option value="1">Đã đến</option><option value="w">Muốn đến</option></select></div>
+  <p class="cnt"><span id="cnt" role="status">{{n}}</span><button id="clr" hidden>Xóa bộ lọc</button></p>
+  <ul id="list">{{list}}</ul>
+ </section>
+</main>
+

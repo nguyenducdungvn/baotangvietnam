@@ -1,0 +1,1 @@
+{"name":"baotangvietnam","private":true,"type":"module","scripts":{"build":"node tools/build.mjs","check":"node tools/build.mjs && node tools/check.mjs","deploy:embed":"npm run check && node tools/embed.mjs && wrangler deploy -c .embed/wrangler.toml"},"devDependencies":{"wrangler":"^4"}}

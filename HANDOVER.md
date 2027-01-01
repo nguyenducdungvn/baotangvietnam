@@ -1,0 +1,15 @@
+# baotangvietnam.com
+Trang cá nhân giới thiệu các bảo tàng ở Việt Nam: bản đồ, tìm kiếm, "Gần tôi", check-in, huy hiệu. Tiếng Việt trước. Không thuộc bảo tàng nào, không dùng logo đề xuất cho Bảo tàng Kính màu.
+## Cấu trúc
+- `src/bao-tang.json`: mỗi dòng một bảo tàng. `id` không được đổi (link và check-in gắn với id), `t` p tư nhân / s nhà nước, `mi` bac/trung/nam, `cd` chủ đề (danh sách ở `src/chung.js`), `cu` tên cũ, tên khác để tìm, `ap` 1 là ghim gần đúng, `ph` ảnh kèm tác giả và giấy phép, `src` nguồn, `ngay` ngày đăng hoặc sửa.
+- `src/bai.txt`: bài viết, khối `@id`; `#` tiêu đề, `>` lời dẫn, `##` mục, `-` gạch đầu dòng, `!` "Nhớ tìm".
+- `tools/build.mjs` dựng `public/`: trang từng bảo tàng, trang theo tỉnh (từ 2 nơi), theo chủ đề (từ 3 nơi), theo loại, sitemap, dữ liệu có cấu trúc.
+- `src/chung.js` dùng chung cho bản dựng và trình duyệt; `src/app.js` là bản đồ, tìm kiếm, check-in.
+## Thêm một bảo tàng
+Một dòng trong bao-tang.json, một khối trong bai.txt, ảnh 800px ở `public/assets/img/`, ảnh chia sẻ 1200×630 ở `public/assets/og/{id}.jpg`, rồi `npm run check`.
+## Triển khai
+`CLOUDFLARE_API_TOKEN=x CLOUDFLARE_ACCOUNT_ID=... npm run deploy:embed` (máy đám mây, proxy tự thay khóa). Worker `baotangvietnam`, tài khoản nddzungx@gmail.com. Xong thì gửi IndexNow.
+## Quy tắc
+- Không ghi giờ mở cửa, giá vé. Mọi dữ kiện phải có nguồn. Ảnh phải có giấy phép cho dùng lại.
+- Bản đồ luôn đủ Hoàng Sa, Trường Sa, ghi "(Việt Nam)". Nền: Natural Earth; vị trí: OpenStreetMap.
+- Vị trí và check-in chỉ ở trên máy người xem. Nếu sau này làm đăng nhập: vị trí định vị là dữ liệu nhạy cảm (Nghị định 356/2025/NĐ-CP, Điều 4), lưu trên máy chủ nước ngoài phải lập hồ sơ đánh giá tác động (Luật 91/2025/QH15, Điều 20, 21). Xem lại luật trước khi làm.
