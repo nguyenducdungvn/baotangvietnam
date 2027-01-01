@@ -35,3 +35,6 @@ src/logo/logo.svg (góc bo) và logo-vuong.svg (kín nền, cho iPhone và biể
 - Khóa trong kho: `t` tổng, `p` theo bài, `n:{ngày}` theo ngày, `w:{ngày}:` mã đã tính trong ngày (xóa khi sang ngày), `l:` tim. Ngày theo giờ Việt Nam. Không lưu IP; bỏ qua máy tìm kiếm.
 - Trên máy người xem: `btvn.ma` (mã ngẫu nhiên), `btvn.tim` (bài đã thả tim). Trình phục vụ ngoại tuyến không lưu `/api/`.
 - Thử trên máy: sau `node tools/embed.mjs`, thêm `[vars] THU = "1"` vào `.embed/wrangler.toml` rồi `wrangler dev -c .embed/wrangler.toml`. Trình duyệt tự động bị coi là bot, phải đặt user agent thường. Không triển khai tệp cấu hình có `THU`.
+
+## Tab Nghề bảo tàng
+- `tools/nghe.mjs` dựng `/nghe/` và `/nghe/{id}/` từ `src/nghe.json` [{id, ten, nhom: don-khach|hien-vat|van-hanh|thi-truong, hoc, bao_tang:[id], nguon:[[tên, link]], ngay, ph}] và `src/nghe.txt` (dạng như `bai.txt`). Chưa có nghề nào thì trang và mục trình đơn không hiện. Mã bộ đếm là `nghe/{id}`: không đổi id.

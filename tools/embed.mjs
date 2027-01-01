@@ -5,7 +5,7 @@ fs.rmSync(O,{recursive:true,force:true});fs.mkdirSync(O);
 const F=fs.readdirSync('public',{recursive:true,withFileTypes:true}).filter(e=>e.isFile()&&e.name!=='_headers').map(e=>path.join(e.parentPath,e.name));
 const H=[];for(const l of fs.readFileSync('public/_headers','utf8').split('\n')){if(/^\//.test(l))H.push([l.trim(),{}]);else if(l.trim()){const i=l.indexOf(':');H.at(-1)[1][l.slice(0,i).trim()]=l.slice(i+1).trim()}}
 let im='',mp='',sz=0;F.forEach((f,i)=>{sz+=fs.statSync(f).size;fs.copyFileSync(f,`${O}/f${i}.bin`);im+=`import f${i} from './f${i}.bin';\n`;const t=T[f.split('.').pop()];if(!t)throw Error('Loại tệp lạ '+f);mp+=`${JSON.stringify('/'+path.relative('public',f))}:[f${i},${JSON.stringify(t)}],\n`});
-fs.copyFileSync('src/dem.js',O+'/dem.js');fs.writeFileSync(O+'/ids.js','export default '+JSON.stringify(JSON.parse(fs.readFileSync('src/bao-tang.json','utf8')).map(b=>b.id)));
+fs.copyFileSync('src/dem.js',O+'/dem.js');fs.writeFileSync(O+'/ids.js','export default '+JSON.stringify(JSON.parse(fs.readFileSync('src/bao-tang.json','utf8')).map(b=>b.id).concat(JSON.parse(fs.readFileSync('src/nghe.json','utf8')).map(n=>'nghe/'+n.id))));
 fs.writeFileSync(O+'/index.js',`import{dem}from'./dem.js';export{Dem}from'./dem.js';
 ${im}const M={${mp}},H=${JSON.stringify(H)},V=${JSON.stringify(Date.now().toString(36))};
 export default{async fetch(r,env){const u=new URL(r.url);if(!env.THU&&(u.hostname!=='baotangvietnam.com'||u.protocol==='http:')){u.hostname='baotangvietnam.com';u.protocol='https:';return Response.redirect(u.href,301)}
