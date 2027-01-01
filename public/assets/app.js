@@ -132,7 +132,7 @@ const foc=()=>{const b=by[location.hash.slice(1)];if(b){hot=b.id;if(!W){W=M.clie
 if(PG=='bt'){
 const cki=b=>{const v=S.v[b.id],w=S.w.includes(b.id);$('#ci-box').innerHTML=(v||b.dong?'':'<button class="pri" id="ci">Tôi đã đến đây</button>')+(v?'':`<button class="sec" id="wi" aria-pressed="${w}">${w?'Đã lưu, muốn đến':'Muốn đến'}</button>`)+(v?`<div class="ck" style="flex:1 1 100%"><div class="st">Đã<br>đến</div><div class="r"><label>Ngày đến<input id="ck-d" type="date" max="${today()}" value="${v.d}"></label><label>Ghi chú của bạn<input id="ck-n" maxlength="300" placeholder="Điều bạn nhớ nhất" value="${esc(v.n)}"></label></div><div><button class="lnk" id="cx">Bỏ đánh dấu</button></div></div>`:'');
  if(v){$('#ck-d').onchange=e=>{if(okd(e.target.value)){v.d=e.target.value;save()}};$('#ck-n').oninput=e=>{v.n=e.target.value;save()};$('#cx').onclick=()=>{delete S.v[b.id];save();cki(b)}}
- else{$('#ci').onclick=()=>{const a=got();S.v[b.id]={d:today(),n:''};S.w=S.w.filter(i=>i!=b.id);save();const n=got().filter(i=>!a.includes(i)).map(i=>BG.find(g=>g[0]==i));cki(b);n.length?toast('Huy hiệu mới: '+n.map(g=>g[2]).join(', '),n[0][1]):toast('Đã đóng dấu vào hành trình của bạn.')};$('#wi').onclick=()=>{S.w=w?S.w.filter(i=>i!=b.id):[...S.w,b.id];save();cki(b)}}};
+ else{if(!b.dong)$('#ci').onclick=()=>{const a=got();S.v[b.id]={d:today(),n:''};S.w=S.w.filter(i=>i!=b.id);save();const n=got().filter(i=>!a.includes(i)).map(i=>BG.find(g=>g[0]==i));cki(b);n.length?toast('Huy hiệu mới: '+n.map(g=>g[2]).join(', '),n[0][1]):toast('Đã đóng dấu vào hành trình của bạn.')};$('#wi').onclick=()=>{S.w=w?S.w.filter(i=>i!=b.id):[...S.w,b.id];save();cki(b)}}};
 cki(by[document.body.dataset.id]);
 }
 if(PG=='ht'){
