@@ -20,7 +20,7 @@ const qua=(k,max)=>{const c=(this.hits.get(k)||0)+1;if(this.hits.size<5000||this
 if(qua('i'+id,60)||qua('a'+(r.headers.get('cf-connecting-ip')||''),150)||this.w>600)return new Response('slow',{status:429});
 const N=this.n,c=this.p[p]||[0,0,0],W={},moi=async k=>{k='w:'+this.d+':'+k+':'+id;if(await s.get(k))return false;W[k]=1;return true};
 if(a==='vao'){N.x++;this.t.x++;if(await moi('vao')){N.v++;this.t.v++}W.t=this.t}
-else if(a==='xem'){if(!await moi('x:'+p))return this.ra(p);c[0]++;N.b[p]=(N.b[p]||0)+1}
+else if(a==='xem'){if(!await moi('x:'+p))return this.ra(p);c[0]++;if(await moi('vao')){N.v++;N.x++;this.t.v++;this.t.x++;W.t=this.t}/* lượt vào bị rớt mạng thì bù ở đây */N.b[p]=(N.b[p]||0)+1}
 else if(a==='chiase'){if(!await moi('s:'+p))return this.ra(p);c[2]++;N.s++}
 else{const k='l:'+p+':'+id,co=!!await s.get(k);if(co===(a==='tim'))return this.ra(p);if(co){await s.delete(k);c[1]=Math.max(0,c[1]-1);N.l=Math.max(0,N.l-1)}else{W[k]=1;c[1]++;N.l++}}
 if(a!=='vao'){this.p[p]=c;W.p=this.p}W['n:'+this.d]=N;this.w++;await s.put(W);return this.ra(p)}}
